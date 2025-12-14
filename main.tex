@@ -1,0 +1,528 @@
+\documentclass[letterpaper,12pt]{report}
+\usepackage{lmodern}
+\usepackage[top=2.54cm,left=2.54cm,right=2.54cm,bottom=2.54cm]{geometry}
+\usepackage{lipsum}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
+\nocite{*}
+
+\usepackage{fancyhdr} % Para encabezados y pies de página
+\usepackage{titling} % Para personalizar la carátula
+\usepackage{hyperref} % Para hipervínculos en referencias
+\usepackage{datetime} %Para ingresar el dato de la fecha actual
+\usepackage[spanish]{babel} %Para ingresar la fecha actual en español
+\usepackage{textpos}         % Posicionamiento absoluto (¡Configurado correctamente!)
+\usepackage{array} % Para la creacion de tablas
+\usepackage{lscape} % Para rotar si la tabla es muy grande
+\usepackage{multirow} % Para manejar texto en múltiples filas
+\usepackage{rotating} % Para escribir los encabezados verticalmente
+\usepackage{fancyhdr} % Paquete para personalizar encabezados
+\usepackage{amsmath}
+
+\usepackage{eso-pic}    % Para colocar imágenes en posiciones absolutas
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}
+\usepackage{tocloft} % Para formato del índice
+
+%PARA INSERTAR EL DIAGRAMA ISHIKAWA
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\usepackage[round]{natbib}
+\bibliographystyle{apalike}
+
+% ---- Comando para página separadora de capítulos ----
+\newcommand{\chapterseparator}[1]{%
+  \clearpage
+  \thispagestyle{empty}% sin número de página
+  \vspace*{\fill}
+  \begin{flushright}
+    {\Huge \textbf{#1}}
+  \end{flushright}
+  \vspace*{\fill}
+  \clearpage
+}
+
+
+\begin{document}
+\begin{titlepage}
+% Agregamos la imagen en coordenadas absolutas
+\AddToShipoutPictureBG*{%
+  \put(70,650){% coordenadas (x,y)
+    \includegraphics[width=2.8cm]{uto.jpg}
+  }%
+}
+
+\AddToShipoutPictureBG*{%
+  \put(470,650){% coordenadas (x,y)
+    \includegraphics[width=2.5cm]{fni.png}
+  }%
+}
+
+\vspace*{0.1cm}
+
+\begin{center}
+    \large UNIVERSIDAD TÉCNICA DE ORURO\\
+    \textbf{FACULTAD NACIONAL DE INGENIERÍA}
+    \vspace{2cm}
+    
+    \includegraphics[scale=0.25]{tcp_ip.png}
+
+    \vspace{1.5cm}
+    \Large \textbf{PROYECTO DE INVESTIGACIÓN}\\
+    \Large \textbf{ANÁLISIS DE LA FAMILIA DE PROTOCOLOS TCP/IP: CARACTERIZACIÓN, FUNCIONES Y ESCENARIOS DE USO DE SUS COMPONENTES CLAVE}
+\end{center}
+\begin{center}
+		\doublespacing % Interlineado 1.5	
+		\large	
+		Autor: Carlos Manuel Sotomayor Beltran\\
+		Carrera: Ingeniería Informática\\
+		Materia: Metodología de la investigación\\
+		Docente: Ing. Hernán Luis Helguero Velásquez\\
+		\vspace{1cm}
+		\today
+	\end{center}
+\end{titlepage}
+\newpage
+
+% -------------------
+% SECCIONES PRELIMINARES (ROMANOS)
+% -------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% Resumen
+%\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\addcontentsline{toc}{section}{Índice general}
+
+\begin{center}
+    \textbf{\Large Resumen}
+\end{center}
+
+Este proyecto de investigación se enmarca en un alcance descriptivo. 
+Su objetivo es describir y caracterizar las funciones, los contextos de aplicación idóneos, 
+los beneficios operativos y las limitaciones técnicas de los componentes clave de la familia de protocolos TCP/IP.
+
+La investigación comienza con un análisis completo del flujo de mensajes de la capa de aplicación a través de la capa de internet en los sistemas finales y a través de una interconexión IP. Después se han examinado los detalles de cómo el protocolo de Internet permite la comunicación a través de una colección de redes. Se ha prestado especial atención a la estructura jerárquica de las direcciones IP y se ha explicado su papel a la hora de asegurar la escalabilidad de Internet. Se ha explicado el objetivo de los prefijos de red y el uso de las máscaras de red. También se ha examinado la interrelación entre las direcciones IP, y el funcionamiento de un dispositivo de encaminamiento. Se ha discutido cómo la capa de internet debe realizar la fragmentación y el reensamblado para proporcionar a las capas superiores una independencia de la tecnología subyacente. También se ha introducido el protocolo Internet versión 6 e identificado sus ventajas relativas a IPv4 en términos del espacio de direcciones.
+
+Después se ha examinado la capa de transporte, la cual ofrece dos servicios de comunicación básicos: 
+el Protocolo de Control de Transmisión (TCP) y el Protocolo de Datagramas de Usuario (UDP). 
+Se ha puesto especial énfasis en la técnica de Repetición Automática de Solicitud (ARQ) que utiliza TCP 
+para proporcionar un servicio seguro y control de flujo extremo a extremo, 
+así como en la estructura de TCP y su diagrama de estados.
+
+Las secciones subsiguientes se han centrado en la estructura del sistema autónomo de Internet 
+y el papel de los protocolos de soporte. 
+Se ha examinado el Protocolo de Configuración Dinámica de Host (DHCP) la asignación de direcciones. 
+Se ha identificado la función de protocolos de encaminamiento como RIP, OSPF y BGP, 
+destacando cómo BGP proporciona encaminamiento interdominio y cómo se utilizan para sintetizar las tablas y dirigir los paquetes. 
+Finalmente, se ha descrito el encaminamiento multidifusión y el protocolo de gestión de grupos (IGMP).
+
+\newpage
+% Índice
+\vspace*{0.8mm}
+\tableofcontents
+\addcontentsline{toc}{chapter}{Índice general}
+\pagenumbering{gobble}
+\newpage
+\pagenumbering{gobble}
+\listoffigures
+
+\listoftables
+\newpage
+
+% -------------------
+% CONTENIDO PRINCIPAL (ARÁBIGOS)
+% -------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%===============================================
+%================ ACÁPITES DEL PERFIL ===========
+%===============================================
+
+\pagenumbering{arabic}
+
+\setlength{\parindent}{1.27cm}
+
+\chapterseparator{CAPÍTULO I \\ INTRODUCCIÓN}
+
+\stepcounter{chapter}
+\phantomsection
+\addcontentsline{toc}{chapter}{CAPÍTULO I INTRODUCCIÓN}
+
+\section{Introducción}
+\vspace{-5mm}
+\doublespacing %interlineado doble
+La arquitectura del modelo TCP/IP (Transmission Control Protocol/Internet Protocol) es un conjunto de protocolos que permiten la comunicación a través de varias redes diferentes, esta arquitectura constituye uno de los pilares fundamentales en el desarrollo de los sistemas de comunicación digital contemporáneos. Desde su concepción en los años setenta como parte del proyecto ARPANET (Advanced Research Projects Agency Network) y la visión militar orientada a garantizar la comunicación entre redes heterogéneas, TCP/IP ha evolucionado hasta convertirse en el estándar universal que sostiene la estructura técnica de Internet y de la mayoría de redes privadas y públicas en el mundo.
+
+El diseño modular de la arquitectura TCP/IP se basa en una pila de capas funcionales que distribuye responsabilidades específicas: la capa de aplicación gestiona los servicios, la de transporte asegura la fiabilidad, la de red se encarga del direccionamiento y enrutamiento, y la de acceso físico administra los medios de transmisión. Esta organización en niveles facilita el desarrollo y mantenimiento de los sistemas, ya que cada capa puede operar de manera independiente respecto a la tecnología utilizada en la capa inferior, garantizando flexibilidad, interoperabilidad y escalabilidad en la comunicación digital.  
+
+Su importancia radica en que, además de asegurar una transmisión confiable y eficiente de datos, ofrece la capacidad de adaptarse a nuevas tecnologías y responder a las crecientes demandas de conectividad global. Gracias a esta estructura abierta y descentralizada, es posible establecer comunicaciones entre millones de dispositivos, desde computadoras personales y servidores hasta teléfonos móviles y sistemas embebidos, lo que ha sido decisivo para el crecimiento de Internet, el desarrollo de servicios digitales y la consolidación de ecosistemas tecnológicos interconectados. 
+
+\section{Contexto del Problema}
+La ubicuidad de la arquitectura TCP/IP en las redes modernas demanda un conocimiento profundo de sus componentes fundamentales. El diseño jerárquico de TCP/IP establece que la funcionalidad, la fiabilidad y la eficiencia de una red dependen directamente de la selección y configuración adecuada de sus protocolos clave (por ejemplo, TCP frente a UDP en la capa de transporte, o IPv4 frente a IPv6 en la capa de Internet).
+
+Surge, por tanto, la necesidad de \textbf{catalogar y caracterizar} de manera exhaustiva las \textbf{funciones específicas} de estos protocolos. La ausencia de una \textbf{descripción sistemática} de los \textit{trade-offs} inherentes a cada componente, como la garantía de entrega de TCP frente a la baja latencia de UDP puede conducir a decisiones subóptimas en el diseño de redes, afectando negativamente el rendimiento en entornos críticos como la voz sobre IP (VoIP) o el streaming multimedia.
+
+En consecuencia, el problema central consiste en la necesidad de \textbf{describir, analizar y documentar} las funciones, beneficios, limitaciones y escenarios de aplicación óptimos de los principales protocolos de la familia TCP/IP, con el fin de proporcionar un marco de referencia cualitativo que apoye la ingeniería y la administración de redes modernas.
+
+\subsection{Planteamiento del Problema}
+
+¿Cuáles son las características, funciones primarias y secundarias, beneficios operativos y limitaciones de los protocolos clave de la arquitectura TCP/IP, y en qué contextos de red es óptimo el uso de cada uno?
+
+\section{Objetivos}
+\subsection{Objetivo General}
+
+Describir y caracterizar las funciones, los contextos de aplicación idóneos, los beneficios operativos y las limitaciones técnicas de los componentes clave de la familia de protocolos TCP/IP, proporcionando un marco de referencia cualitativo para la toma de decisiones en el diseño e implementación de redes.
+
+\subsection{Objetivos Específicos}
+
+\begin{enumerate}
+    \item Caracterizar la estructura y funcionalidad del Protocolo de Internet, describiendo en detalle los mecanismos de direccionamiento, encapsulamiento, fragmentación y reensamblado de paquetes, así como su rol como base de la interconexión de redes.
+    
+    \item Describir las motivaciones y las características principales de IP versión 6 (IPv6) en comparación con IPv4.
+
+    \item Analizar y describir la estructura y el mecanismo operativo del Protocolo de Control de Transmisión (TCP) y el Protocolo de Datagramas de Usuario (UDP).
+    
+    \item Describir la función y el proceso del Protocolo de Configuración Dinámica de Host (DHCP) para la asignación temporal y automatizada de direcciones IP a los dispositivos en la red.
+    
+    \item Analizar y describir la funcionalidad de los protocolos de encaminamiento (RIP, OSPF y BGP) que se utilizan para sintetizar las tablas y dirigir los paquetes a través del camino más corto en Internet.
+    
+    \item Describir la función de los protocolos de gestión de grupos (IGMP) utilizados para el encaminamiento multidifusión.
+\end{enumerate}
+
+\section{Estado del Arte}
+
+Los estudios sobre el modelo TCP/IP se remontan a obras clásicas que han establecido las bases teóricas de las redes de comunicación. Tanenbaum (2003) presenta una visión detallada de las capas del modelo TCP/IP en comparación con el modelo OSI, explicando cómo el protocolo TCP garantiza la fiabilidad en la transmisión de datos, mientras que IP maneja el enrutamiento, destacando la modularidad del diseño que permite la interoperabilidad entre redes heterogéneas. Este enfoque ha sido clave para entender las barreras conceptuales en la enseñanza, ya que enfatiza la abstracción de las capas, lo cual puede resultar desafiante para estudiantes sin contextualización práctica. De manera similar, Leon-Garcia y Widjaja (2002) profundizan en los conceptos fundamentales, incluyendo la transmisión digital, protocolos de capa de aplicación y arquitecturas clave, abordando la evolución de TCP/IP desde ARPANET y su adaptabilidad a entornos institucionales. Este marco ha sido utilizado para analizar problemas cuantitativos como la latencia y la pérdida de paquetes. Además, Stevens (1994) ofrece un análisis detallado de los protocolos con énfasis en implementaciones prácticas, influyendo en investigaciones sobre seguridad y eficiencia.
+
+En el ámbito educativo, Laguna Segovia (2005) explora el uso de Internet en la enseñanza, identificando desafíos en la comprensión de protocolos como TCP/IP debido a enfoques memorísticos. Investigaciones tempranas, como las de Tanenbaum (2003), discuten limitaciones en entornos de alta carga, sentando bases para análisis posteriores de rendimiento.
+
+En la actualidad, las tecnologías asociadas al modelo TCP/IP incluyen herramientas de monitoreo y análisis como Wireshark, que permite capturar paquetes para medir latencia y detectar vulnerabilidades. Técnicas como VLSM optimizan el direccionamiento IP, mejorando la eficiencia y seguridad en redes complejas (Okoh et al., 2024). Herramientas de simulación como NS-3 y Cisco Packet Tracer facilitan la creación de topologías para probar configuraciones y mejoras en el modelo TCP/IP. En este contexto, Ariganello (2020) proporciona una guía práctica para la certificación CCNA, detallando fundamentos de networking, conectividad IP y servicios, con énfasis en configuraciones reales que ayudan a superar barreras de abstracción mediante prácticas.
+
+Investigaciones recientes destacan la evolución hacia sistemas más resilientes. Por ejemplo, un estudio analiza iniciativas de e-learning en contextos inclusivos para contextualizar conceptos de redes y reducir niveles excesivos de abstracción. En términos de rendimiento, privacidad y seguridad, Nyangaresi et al. (2024) examinan problemáticas en la capa de transporte del modelo TCP/IP, enfatizando optimizaciones en entornos de alta densidad y congestión. Asimismo, un trabajo sobre Modbus TCP/IP propone dispositivos hardware para mitigar ataques ARP, relevante para redes institucionales (García et al., 2025). Estas contribuciones evidencian la necesidad continua de mejoras en eficiencia, seguridad y adaptabilidad del paradigma TCP/IP.
+
+\section{Alcances y Limitaciones}
+
+\subsection{Alcances}
+
+El principal alcance de esta investigación es establecer un marco de referencia teórico y descriptivo exhaustivo sobre la familia de protocolos TCP/IP, que es la base de las comunicaciones en Internet. El proyecto se enfoca en la caracterización detallada de sus componentes clave, incluyendo la estructura, las funciones y los mecanismos operativos de protocolos fundamentales como el Protocolo de Internet (IP) en sus versiones IPv4 e IPv6, el Protocolo de Control de Transmisión (TCP), el Protocolo de Datagramas de Usuario (UDP) y el Protocolo de Mensajes de Control de Internet (ICMP). Adicionalmente, se extiende a la descripción de protocolos de gestión de red esenciales como DHCP para la asignación de direcciones, y los protocolos de encaminamiento dinámico como RIP, OSPF y BGP, contextualizando su rol en el enrutamiento de la información.
+
+
+\subsection{Limitaciones}
+
+El proyecto de investigación presenta limitaciones que se derivan de su naturaleza analítica y teórica. La principal limitación es su enfoque no experimental o de implementación directa. El trabajo se concentra en la caracterización y el análisis teórico-documental de los protocolos, por lo que no incluye una fase de validación práctica o la recopilación de datos de campo a gran escala para medir el rendimiento de una red real bajo configuraciones específicas. Esto implica que el proyecto no incluye el desarrollo o la integración de software o hardware para implementar las soluciones de seguridad o rendimiento analizadas, sino que se limita a describir su potencial y relevancia.
+
+Una segunda limitación conceptual es su nivel de generalidad. Al abordar la \textit{Familia de Protocolos TCP/IP} en su conjunto y sus componentes clave, el estudio podría no alcanzar la profundidad necesaria para detallar exhaustivamente todas las suites de protocolos auxiliares o las últimas evoluciones en las capas inferiores de la red. Por último, como toda investigación, el estudio está sujeto a las limitaciones de acceso y temporales, que restringen la inclusión de los datos más recientes o la profundidad de la revisión bibliográfica más allá del marco de tiempo de ejecución del proyecto.
+
+
+\chapterseparator{CAPÍTULO II \\ MARCO TEÓRICO}
+
+\stepcounter{chapter}
+\phantomsection
+\addcontentsline{toc}{chapter}{CAPÍTULO II MARCO TEÓRICO}
+
+\section{La Arquitectura TCP/IP}
+La familia de protocolos TCP/IP no sólo se utiliza para referenciar a los dos protocolos más conocidos, los llamados protocolo de control de la transmisión (TCP) y el protocolo Internet (IP), sino que también se utiliza para referenciar a protocolos como el protocolo de datagrama de usuario (UDP), el protocolo de mensajes de control de Internet (ICMP) y las aplicaciones básicas como HTTP, DNS, DHCP y FTP. La estructura básica de la familia de protocolos TCP/IP se muestra en la Figura 2.1.
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.1}\\
+        \textit{Familia de protocolos TCP/IP}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{familiatcpip.png}
+    \addcontentsline{lof}{figure}{Figura 2.1 Familia de protocolos TCP/IP}   
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra las familias de protocolos en cada capa del modelo TCP/IP. Tomado de \textit{Introduction to Networks} (v7.x, Módulo 3.5.1), por Cisco Networking \cite{cisco2020}, netacad.com. 
+\end{flushleft} 
+
+
+Los protocolos de la capa de aplicación tales como FTP y HTTP envían mensajes utilizando TCP. Los protocolos de la capa de aplicación tales como DNS y TFTP envian sus mensajes utilizando UDP. Las PDU intercambiadas por los protocolos TCP pares se llaman segmentos, mientras que aquellas intercambiadas por los protocolos UDP se llaman datagramas. IP multiplexa los segmentos TCP y los datagramas UDP y lleva a cabo la fragmentación. Las unidades de datos del protocolo intercambiadas por protocolos IP se llaman paquetes. Los paquetes IP se envían a la interfaz de red para su transporte a través de la red fisica. En el receptor, la interfaz de red pasa hacia arriba los paquetes y se demultiplexan al protocolo apropiado (IP, ARP o RARP). La entidad IP receptora necesita determinar si el paquete tiene que ser enviado a TCP o UDP. Finalmente, TCP (UDP) envía cada segmento (datagrama) a la aplicación apropiada basándose en el número de puerto. (\cite{leongarcia2002})
+
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.2}\\
+        \textit{Gráfico de protocolos TCP/IP}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{graficoProtocoles.jpg}
+    \addcontentsline{lof}{figure}{Figura 2.2 Gráfico de protocolos TCP/IP}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra la estructura básica de protocolos TCP/IP. Tomado de \textit{Protocolos de Internet}, por \cite{internetpasoapaso2022}, \url{https:/internetpasoapaso.com/protocolos-internet/}
+\end{flushleft} 
+
+\section{Protocolos de la capa de internet}
+\subsection{El Protocolo de Internet}
+El protocolo Internet (IP) es el corazón de la familia de protocolos TCP/IP. IP corresponde con la capa de red del modelo de referencia OSI y proporciona a la capa de transporte un servicio no orientado a conexión y de entrega del mejor esfuerzo. Recuérdese que un servicio ne orientado a conexión no requiere que se establezca un circuito virtual antes de que empiece la transferencia de datos.IP hará lo posible para reenviar los paquetes a su destino, pero no garantiza que el paquete sea entregado este mismo. IP no ofrece ninguna garantia de QoS. Una aplicación, que requiera una gran seguridad debe implementar la función de seguridad dentro de un protocolo de las capas superiores.
+
+\subsection{El paquete IPv4}  
+
+El paquete IP consta de una \textbf{cabecera} y una parte de \textbf{datos}. 
+La cabecera tiene una longitud fija de \textbf{20 bytes} y puede extenderse hasta \textbf{60 bytes} con opciones variables. 
+Se organiza en palabras de 32 bits y se transmite en orden big-endian.
+
+\subsection{Estructura de la cabecera IPv4}
+\begin{itemize}
+    \item \textbf{Versión} (4 bits): Indica el número de versión del protocolo IP utilizado. El valor actual para IPv4 es 4. Esto permite distinguir entre diferentes versiones.
+
+    \item \textbf{Longitud de la cabecera de Internet (IHL -- Internet Header Length)} (4 bits): Especifica la longitud total de la cabecera en palabras de 32 bits. Su valor mínimo es 5 (lo que equivale a 20 bytes). Si hay opciones presentes, este valor aumenta.
+
+    \item \textbf{Tipo de servicio (TOS -- Type of Service)} (8 bits): Define la prioridad del paquete y características como retardo mínimo, rendimiento máximo, confiabilidad y coste. En la actualidad, este campo se ha redefinido principalmente para Differentiated Services (DiffServ).
+
+    \item \textbf{Longitud total} (16 bits): Indica la longitud completa del datagrama IP, incluyendo cabecera y datos. El valor máximo posible es 65.535 bytes, aunque en la práctica está limitado por la red subyacente (por ejemplo, 1\,500 bytes en redes Ethernet).
+
+    \item \textbf{Identificación} (16 bits), \textbf{Indicadores} (3 bits) y \textbf{Desplazamiento de fragmento} (13 bits): Estos campos se utilizan para la fragmentación y el posterior reensamblado del paquete cuando es necesario dividirlo para atravesar redes con diferentes tamaños máximos de unidad de transmisión.
+
+    \item \textbf{Tiempo de vida (TTL -- Time To Live)} (8 bits): Establece el número máximo de saltos que puede atravesar el paquete. Cada salto decrementa este valor en 1; si llega a 0, el paquete se descarta evitando bucles infinitos.
+
+    \item \textbf{Protocolo} (8 bits): Identifica el protocolo de la capa superior que transporta los datos. Algunos valores comunes son: TCP = 6, UDP = 17 e ICMP = 1.
+
+    \item \textbf{Suma de comprobación de la cabecera} (16 bits): Verifica la integridad únicamente de la cabecera. Se recalcula en cada dispositivo porque el campo TTL cambia.
+
+    \item \textbf{Dirección IP origen} (32 bits): Contiene la dirección IPv4 del dispositivo emisor.
+
+    \item \textbf{Dirección IP destino} (32 bits): Contiene la dirección IPv4 del dispositivo receptor.
+
+    \item \textbf{Opciones} (longitud variable): Permite incluir características especiales como seguridad, registro de ruta o marcas de tiempo. Este campo es opcional y esta pensado en protocolos nuevos que requieren un procesamiento relativamente complejo en los dispositivos de encaminamiento a lo largo del caminó.
+
+    \item \textbf{Relleno}: Bits adicionales de cero para asegurar que la cabecera sea siempre un múltiplo exacto de 32 bits.
+\end{itemize}
+
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.3}\\
+        \textit{Cabecera IPv4}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{cabeceraIPv4.png}
+    \addcontentsline{lof}{figure}{Figura 2.3 Cabecera IPv4}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra la estructura de la cabecera IP versión 4. Tomado de \textit{Redes de Comunicación}, por \cite{leongarcia2002}, McGrawHillEducation
+
+\end{flushleft}
+
+\subsection{El paquete IPv6}
+La versión 4 de IP (IPv4) ha sido fundamental para la interconexión de redes, pero el crecimiento explosivo de Internet desde la década de los noventa provocó una gran demanda de direcciones que llevó al agotamiento de las direcciones de 32 bits.
+
+El Grupo de Trabajo en Ingeniería de Internet (IETF) desarrolló y recomendó la nueva versión de IP en 1994, denominada IPv6 (o IP de nueva generación), para resolver el problema de agotamiento de direcciones y otros problemas de escalabilidad. IPv6 fue diseñado para mantener el servicio básico proporcionado por IPv4, pero introduciendo cambios clave para manejar nuevas aplicaciones emergentes y mejorar la funcionalidad:
+
+\begin{itemize}
+    \item \textbf{Campos de dirección más grandes:} La principal mejora es la extensión de la longitud del campo dirección de 32 bits a 128 bits, permitiendo un espacio teórico para $3.4 \times 10^{38}$ computadoras y ofreciendo mayores niveles de jerarquía.
+    \item \textbf{Cabecera simplificada:} IPv6 tiene un formato de cabecera más simple que IPv4, eliminando campos como la suma de comprobación, IHL (longitud de la cabecera de Internet), identificación e indicadores de desplazamiento de fragmento.
+    \item \textbf{Soporte de opciones flexible:} Las opciones ahora se manejan a través de cabeceras de extensión opcionales, haciéndolas más flexibles y eficientes que en IPv4.
+    \item \textbf{Capacidad de etiqueta de flujo:} IPv6 incorpora una etiqueta de flujo para identificar flujos específicos de paquetes que requieren una cierta calidad de servicio (QoS).
+    \item \textbf{Sin campo de suma de comprobación:} Este campo fue eliminado para reducir el tiempo de procesamiento en los dispositivos de encaminamiento, confiando en que TCP o UDP realizan su propia verificación de integridad de datos.
+\end{itemize}
+
+\subsection{Estructura de la cabecera IPv6}
+\begin{itemize}
+    \item \textbf{Versión:} Especifica el número de versión del protocolo, el cual debe establecerse a 6.
+    \item \textbf{Clase de tráfico:} Campo que especifica la clase de tráfico o la prioridad del paquete, pensado para permitir servicios diferenciados.
+    \item \textbf{Etiqueta de flujo:} Este campo puede utilizarse para identificar la calidad de servicio (QoS) solicitada, permitiendo a los dispositivos de encaminamiento aplicar un tratamiento especial a una secuencia de paquetes que lo requiera.
+    \item \textbf{Longitud de la carga útil:} Indica la longitud de los datos (excluyendo la cabecera), limitada a 65.535 bytes en el campo de 16 bits; sin embargo, IPv6 permite cargas útiles más grandes (carga útil jumbo) mediante la opción en la cabecera de extensión.
+    \item \textbf{Cabecera siguiente:} Identifica el tipo de cabecera de extensión que sigue a la cabecera básica. Es más flexible y eficiente que el campo de opciones de IPv4.
+    \item \textbf{Límite de saltos:} Reemplaza al campo TTL de IPv4, especificando el número de saltos que puede realizar el paquete antes de ser descartado.
+    \item \textbf{Dirección origen y dirección destino:} Identifican la computadora emisora y la receptora.
+\end{itemize}
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.4}\\
+        \textit{Cabecera IPv6}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{cabeceraIPv6.png}
+    \addcontentsline{lof}{figure}{Figura 2.4 Cabecera IPv6}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra la estructura de la cabecera IP versión 6. Tomado de \textit{Redes de Comunicación}, por \cite{leongarcia2002}, McGrawHillEducation
+
+\end{flushleft}
+
+\subsection{ICMP: mensajes de error y control}
+Como se ha indicado antes, si un dispositivo de encaminamiento no puede enviar un paquete por alguna razón, debería enviar un mensaje de error al origen informando del problema. El protocolo que gestiona los mensajes de error y de control se llama protocolo de mensajes de control de Internet, \textbf{ICMP (Internet Control Message Protocol)}. Aunque los mensajes ICMP se encapsulan en paquetes IP, se considera que ICMP está en la misma capa que IP.
+
+Cada formato de un mensaje ICMP comienza con un campo tipo para identificar el mensaje. Algunos tipos de mensajes son: respuesta de eco, destino inalcanzable, ralentización del origen, redirección, solicitud de eco, tiempo excedido, problema de parámetro, solicitud de marca de tiempo y respuesta de marca de tiempo. Los mensajes petición de eco y respuesta de eco se utilizan con el programa ping que se utiliza a menudo para determinar si una computadora remota está activa. El programa ping también se utiliza a menudo para estimar el tiempo de ida y vuelta entre dos computadoras. El mensaje ICMP tiempo es excedido es utilizado en el programa traceroute. Cuando un paquete llega a un dispositivo de encaminamiento con un valor de TTL igual a 0 o 1 antes de que alcance su destino, el dispositivo de encaminamiento correspondiente enviará un mensaje ICMP con el tipo tiempo excedido de vuelta al origen. El mensaje de tiempo excedido también contiene la dirección IP del dispositivo de encaminamiento que emite el mensaje. De esta forma, enviando mensajes al destino con el campo TTL incrementado en uno por mensaje, una computadora de origen será capaz de averiguar la secuencia de dispositivos de encaminamiento al destino.
+
+\section{Protocolos de la capa de transporte}
+Los protocolos de la capa de transporte se encargan de dar soporte a la capa
+superior brindando apoyo enviando los datos sin importar el contenido de los
+mismos. Los dos protocolos extensamente conocidos para tal proceso son TCP y UDP.
+
+\subsection{Protocolo de Control de Transmisión (TCP)}
+El protocolo \textbf{TCP (Transmission Control Protocol)} es un protocolo de la capa de transporte diseñado para \textbf{proporcionar un flujo de bytes confiable, orientado a conexión y de extremo a extremo sobre una internet no confiable}, con características variables como topologías, anchos de banda y retardos diferentes. Se adapta dinámicamente a las condiciones de la red y maneja fallos mediante mecanismos de control de errores, flujo y congestión.
+TCP requiere el establecimiento explícito de una conexión entre dos puntos finales denominados sockets. Cada socket se identifica por la dirección IP del host y un número de puerto de 16 bits. Una conexión TCP se define únicamente por el par de sockets en ambos extremos y un mismo socket puede participar en múltiples conexiones simultáneas, todas las conexiones TCP son de dúplex total (transmisión simultánea en ambas direcciones) y punto a punto. TCP no soporta multidifusión ni difusión.
+
+La Figura 2.5 muestra el formato del segmento TCP.
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.5}\\
+        \textit{Segmento TCP}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{segmentoTCP.png}
+    \addcontentsline{lof}{figure}{Figura 2.6 Segmento TCP}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra la estructura de un segmento TCP. Tomado de \textit{Redes de Computadoras}, por \cite{tanenbaum2003}, PEARSON EDUCACIÓN.
+\end{flushleft}
+
+Los puertos origen y destino identifican a las aplicaciones emisora y receptora, respectivamente. El par de puertos junto con las direcciones IP identifica de forma única una conexión proceso a proceso.
+
+El campo número de secuencia, de 32 bits, indica la posición del primer byte de datos de este segmento dentro del flujo de bytes del emisor durante la transferencia de datos, siempre que el bit SYN no esté establecido. Este número vuelve a 0 después de alcanzar $2^{32} - 1$. TCP numera cada byte individualmente, no cada segmento. Por ejemplo, si el número de secuencia es 100 y el segmento lleva 5 bytes de datos, el siguiente segmento enviado por el mismo emisor tendrá número de secuencia 105. Cuando el bit SYN está establecido a 1 (durante el establecimiento de la conexión), este campo contiene el número de secuencia inicial. El primer byte de datos del flujo tendrá entonces número de secuencia ISN + 1. Es importante recordar que las conexiones TCP son full-duplex, por lo que cada extremo mantiene su propio número de secuencia de forma independiente.
+
+El número de confirmación indica el próximo byte de datos que el emisor del segmento espera recibir, siempre que el bit ACK esté establecido. También significa que todos los bytes anteriores a este valor han sido recibidos correctamente. Durante el establecimiento de la conexión, si el bit ACK no está establecido, este campo carece de significado. Una vez establecida la conexión, el bit ACK debe estar siempre establecido.
+
+La longitud de la cabecera especifica el tamaño total de la cabecera TCP en palabras de 32 bits. Esta información permite al receptor determinar dónde comienza el área de datos, dado que el campo de opciones tiene longitud variable.
+
+Los bits de control (flags) cumplen las siguientes funciones: el bit \textbf{URG} indica que el puntero urgente es válido; el bit \textbf{ACK} señala que el número de confirmación es válido; el bit \textbf{PSH} solicita al receptor que entregue los datos a la aplicación inmediatamente en lugar de acumularlos en memoria temporal; el bit \textbf{RST} se establece cuando la conexión presenta alguna anomalía; el bit \textbf{SYN} se utiliza para solicitar el establecimiento de la conexión; y el bit \textbf{FIN} indica que el emisor ha terminado de enviar datos en esa dirección, aunque el receptor aún puede enviar datos en sentido contrario.
+
+El campo tamaño de ventana informa al otro extremo sobre cuántos bytes puede enviar el receptor sin necesidad de confirmación, permitiendo así el control de flujo.
+
+La suma de comprobación se utiliza para detectar errores en el segmento TCP completo, incluyendo la cabecera y los datos.
+
+El puntero urgente solo tiene significado cuando el bit URG está establecido. En ese caso, señala el último byte de datos urgentes, que deben ser procesados con prioridad por la aplicación receptora.
+
+El campo de opciones es de tamaño variable y opcional. Entre las opciones más comunes se encuentran el máximo tamaño de segmento (MSS), el escalado de ventana y el timestamp.
+
+Finalmente, el área de datos contiene los bytes de aplicación transportados por el segmento, aunque puede estar vacía en algunos casos como por ejemplo, segmentos de control.
+
+
+\subsection{Protocolo de Datagrama de Usuario (UDP)}
+El protocolo \textbf{UDP (User Datagram Protocol)} es un protocolo de la capa de transporte en la suite de protocolos de Internet. Se trata de un protocolo \textbf{no orientado a conexión} y \textbf{no fiable}, lo que significa que no establece una conexión previa ni garantiza la entrega, el orden o la integridad de los datos. 
+
+UDP permite a las aplicaciones enviar datagramas IP encapsulados de manera simple y eficiente, añadiendo solo lo esencial sobre el protocolo IP. Su encabezado es fijo y muy ligero: \textbf{8 bytes}, compuesto por cuatro campos de 16 bits cada uno, como se muestra en la figura 2.6:
+
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.6}\\
+        \textit{Datagrama UDP}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{datagramaUDP.png}
+    \addcontentsline{lof}{figure}{Figura 2.6 Datagrama UDP}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra la estructura de un datagrama UDP. Tomado de \textit{Redes de Computadoras}, por \cite{tanenbaum2003}, PEARSON EDUCACIÓN.
+\end{flushleft}
+
+Los \textbf{puertos} (origen y destino) identifican los puntos finales de las aplicaciones en las máquinas emisoras y receptoras. Cuando llega un datagrama UDP, su carga útil se entrega directamente al proceso asociado al puerto de destino mediante operaciones como BIND en sockets.
+
+IP entrega paquetes a la máquina correcta, pero no sabe a qué aplicación específica van dirigidos. UDP resuelve esto mediante la \textbf{demultiplexación} basada en puertos, permitiendo que múltiples aplicaciones coexistan en el mismo host.
+
+Además, UDP ofrece una \textbf{comprobación opcional de errores} mediante la suma de verificación, que cubre el encabezado, la carga útil y un pseudo-encabezado con información de IP. Esto detecta corrupciones en el datagrama completo, a diferencia de IP, que solo verifica su propia cabecera.
+
+\section{Protocolo de Configuración Dinámica de Host (DHCP)}
+El protocolo de configuración dinámica de computadoras, DHCP (Dynamic Host Configuration Protocol), configura automáticamente los computadoras que se conectan a una red TCP/IP. Un protocolo previo, el protocolo Bootstrap (BOOTP), permitía que las estaciones de trabajo sin disco se arrancaran teniendo en una red. DHCP se ha construido sobre la base de BOOTP para la entrega de información de configuración a una computadora, y utiliza los puertos UDP de BOOTP: 67 para el puerto del servidor y 68 para el puerto cliente. DHCP tiene un uso extendido, ya que proporciona un mecanismo para asignar direcciones de red IP temporales a las computadoras. Esta capacidad se utiliza intensamente por los proveedores de servicios de Internet para maximizar el uso de sus espacios de direcciones IP limitados.
+
+\section{Protocolos de Enrutamiento de Internet}
+En el ámbito de las redes de computadoras, el enrutamiento es el mecanismo por el cual los dispositivos especializados, conocidos como enrutadores (routers), determinan el camino óptimo para transportar los paquetes de datos desde una red origen hasta una red destino. Los Protocolos de Enrutamiento son los conjuntos normalizados de reglas y algoritmos que permiten a estos enrutadores intercambiar dinámicamente información sobre la topología de la red y las rutas disponibles.
+
+La función principal de estos protocolos es mantener y actualizar las Tablas de Enrutamiento de cada router. Estas tablas contienen el mapa de la red y la información necesaria (como la interfaz de salida y el siguiente salto) para tomar decisiones informadas sobre el envío de paquetes. La eficacia de una red depende directamente de la capacidad de estos protocolos para lograr una convergencia rápida, es decir, que todos los routers lleguen a un acuerdo consistente sobre las rutas disponibles después de que ocurre un cambio.
+
+\subsection{Clasificación de los Protocolos de Enrutamiento}
+
+Los protocolos de enrutamiento se clasifican generalmente en dos tipos principales:
+
+\begin{enumerate}
+    \item \textbf{Protocolos de Puerta de Enlace Interior (IGP - Interior Gateway Protocols)}:  
+    Operan dentro de un solo sistema autónomo (AS), que es un conjunto de redes controladas por una única entidad administrativa (como una empresa o un ISP).  
+    \newline
+    \textit{Ejemplos: RIP, OSPF}.
+    
+    \item \textbf{Protocolos de Puerta de Enlace Exterior (EGP - Exterior Gateway Protocols)}:  
+    Se utilizan para intercambiar información de enrutamiento entre diferentes sistemas autónomos.  
+    \newline
+    \textit{Ejemplo: BGP}.
+\end{enumerate}
+
+
+\subsection{Protocolo de Información de Enrutamiento (RIP)}
+El Protocolo de Información de Enrutamiento (RIP) representa uno de los protocolos de enrutamiento por vector-distancia más antiguos y ampliamente implementados en la historia de las redes. Desarrollado inicialmente para el entorno Xerox Network Systems (XNS) y posteriormente adaptado para TCP/IP, RIP opera bajo un principio relativamente simple pero efectivo para redes de escala limitada. 
+
+Su funcionamiento se basa en el intercambio periódico de tablas de enrutamiento completas entre routers vecinos, donde cada router anuncia a sus pares las redes que conoce junto con la métrica asociada, que en el caso de RIP es exclusivamente el conteo de saltos. Este mecanismo genera un efecto de propagación en cadena donde la información de enrutamiento se difunde gradualmente por toda la red. 
+
+RIP implementa varias salvaguardas contra problemas comunes como los bucles de enrutamiento, incluyendo la técnica \textit{horizonte dividido} que impide a un router readvertir una ruta hacia el vecino del cual la aprendió, y \textit{envenenamiento de ruta} que marca rutas inalcanzables con una métrica infinita (16 saltos). 
+
+A pesar de su simplicidad y facilidad de configuración, RIP presenta limitaciones significativas como su lenta convergencia ante cambios en la topología, su incapacidad para considerar factores como ancho de banda o retardo en la selección de rutas, y su restricción máxima de 15 saltos que limita su uso a redes pequeñas o medianas. 
+
+La versión RIPv2 introdujo mejoras importantes como soporte para máscaras de subred de longitud variable (VLSM), autenticación de mensajes y uso de multidifusión en lugar de difusión, aunque sigue siendo superado por protocolos más modernos en entornos empresariales complejos.
+
+\subsection{Protocolo Abierto del Primer Camino Más Corto (OSPF)}
+El Protocolo Abierto del Primer Camino Más Corto (OSPF) constituye un protocolo de enrutamiento por estado de enlaces altamente sofisticado y robusto, diseñado específicamente para abordar las limitaciones de los protocolos de vector-distancia como RIP en redes empresariales de gran escala. 
+
+Desarrollado por el Grupo de Trabajo de Ingeniería de Internet (IETF) como un estándar abierto, OSPF opera bajo un paradigma fundamentalmente diferente donde cada router construye un mapa completo y detallado de la topología de la red mediante el intercambio de información específica sobre el estado de sus enlaces locales con todos los demás routers dentro de un área definida. 
+
+Este mecanismo se realiza a través de paquetes especializados de \textit{hello} para descubrir vecinos, y de \textit{estado de enlaces} (LSA) que describen exhaustivamente cada interfaz del router, sus redes conectadas, métricas asociadas y estado operativo. Todos los routers dentro de una misma área mantienen una base de datos de estado de enlaces idéntica (LSDB), sobre la cual ejecutan individualmente el algoritmo de Dijkstra para calcular el árbol de caminos más cortos hacia todos los destinos posibles, utilizando como métrica principal el costo inversamente proporcional al ancho de banda del enlace. 
+
+La arquitectura jerárquica de OSPF, con su división en áreas conectadas a un área \textit{backbone} central (Área 0), proporciona una escalabilidad excepcional al limitar el alcance de las actualizaciones de enrutamiento y reducir la carga computacional sobre los routers. 
+
+OSPF incorpora características avanzadas como autenticación criptográfica, rutas sumarizadas entre áreas, soporte nativo para direccionamiento sin clase (CIDR), y la capacidad de realizar balanceo de carga sobre múltiples rutas de igual costo, posicionándolo como la solución preferida para redes corporativas complejas donde se requieren convergencia rápida ante fallos, eficiencia en el uso de recursos de red y una administración granular del tráfico.
+
+\subsection{Protocolo de Pasarela Frontera (BGP)}
+El Protocolo de Pasarela Frontera (BGP) representa el protocolo de enrutamiento interdominio fundamental que sostiene la infraestructura global de Internet, operando como el mecanismo principal mediante el cual los Sistemas Autónomos (AS) intercambian información de alcanzabilidad y establecen políticas de tránsito de tráfico. 
+
+A diferencia de los protocolos de enrutamiento internos como OSPF o RIP, que se centran en optimizar rutas dentro de una organización, BGP está diseñado específicamente para manejar la complejidad política, económica y técnica del enrutamiento entre entidades administrativamente independientes. 
+
+Funciona bajo el paradigma de vector de camino, donde cada anuncio de ruta incluye no solo información sobre el destino y próximo salto, sino también una secuencia completa de los Sistemas Autónomos que deben transitarse para alcanzar dicho destino (atributo \texttt{AS\_PATH}), proporcionando así un mecanismo inherente para detectar y prevenir bucles de enrutamiento. 
+
+Las sesiones BGP se establecen mediante conexiones TCP persistentes (puerto 179) entre routers designados como \textit{peers} o \textit{vecinos}, pudiendo estas ser internas (iBGP) dentro de un mismo Sistema Autónomo o externas (eBGP) entre diferentes Sistemas Autónomos. 
+
+La toma de decisiones en BGP es notablemente compleja, involucrando la evaluación secuencial de múltiples atributos de ruta como \texttt{LOCAL\_PREF} (preferencia local), \texttt{AS\_PATH} (longitud y contenido del camino), \texttt{MED} (métrica intercambiada entre AS vecinos) y \texttt{ORIGIN} (origen de la ruta), entre otros. 
+
+Esta complejidad refleja la realidad de que en el enrutamiento interdominio, las decisiones rara vez se basan únicamente en consideraciones técnicas, sino que frecuentemente responden a acuerdos comerciales, políticas de tráfico, consideraciones de coste y relaciones de confianza entre proveedores. 
+
+La estabilidad deliberada de BGP, con su convergencia relativamente lenta pero altamente confiable, junto con su capacidad para manejar la tabla de enrutamiento global de Internet (que supera los 900,000 prefijos), lo posiciona como una pieza crítica de la infraestructura mundial de comunicaciones, donde pequeños errores de configuración pueden tener impactos significativos en la conectividad global.
+
+\section{Enrutamiento Multidifunción}
+Los mecanismos discutidos hasta ahora suponen que una fuente dada transmite sus paquetes a un único destino. Esta necesidad requiere de otro tipo de encaminamiento, llamada \textbf{encaminamiento multidifusión}, como muestra la Figura 2.7.
+
+En la figura, la fuente \textbf{S} quiere transmitir a los destinos con grupo de multidifusión \textbf{G1}. Aunque la fuente puede enviar cada copia del paquete separadamente a cada destino utilizando el encaminamiento unidifusión convencional, un método más eficiente sería minimizar el número de copias. Por ejemplo, cuando el dispositivo de encaminamiento \textbf{1} recibe un paquete de la fuente, lo envía a los dispositivos de encaminamiento \textbf{2} y \textbf{5} simultáneamente. En cuanto se reciben estos paquetes, el dispositivo de encaminamiento \textbf{2} lo reenvía a su red local y el dispositivo de encaminamiento \textbf{5} lo envía a los dispositivos de encaminamiento \textbf{7} y \textbf{8}. Finalmente, el paquete será recibido por cada uno de los destinos deseados. 
+
+Con el \textbf{encaminamiento multidifusión}, cada paquete se transmite una sola vez por enlace. Si en su lugar se utilizara \textbf{encaminamiento unidifusión}, el enlace entre la fuente y el dispositivo de encaminamiento \textbf{1} transportaría cuatro copias, una por cada paquete transmitido. \cite{leongarcia2002}
+
+\begin{figure}[H]
+    \begin{flushleft}
+        \textbf{Figura 2.6}\\
+        \textit{Árbol de multidifusión con raiz en la fuente}
+   \end{flushleft}
+    \centering
+    \includegraphics[width=0.7\linewidth]{arbolmultidifuncion.png}
+    \addcontentsline{lof}{figure}{Figura 2.6 Árbol de multidifusión con raiz en la fuente}     
+\end{figure}
+\begin{flushleft}
+        \vspace{1ex}
+        \textit{Nota.} La figura muestra un ejemplo de la estructura de un árbol de multidifusión con raiz en la fuente. Tomado de \textit{Redes de Comunicación}, por \cite{leongarcia2002}, McGrawHillEducation
+
+\end{flushleft}
+
+
+
+
+\bibliographystyle{apa} 
+
+\bibliography{referencia}
+
+\chapterseparator{ANEXOS}
+
+\stepcounter{chapter}
+\phantomsection
+\addcontentsline{toc}{chapter}{ANEXOS}
+
+De manera general, esta sección debe incluir todo el material de apoyo extenso y detallado que fue fundamental para el análisis y la validación, pero que no encajaba en el flujo narrativo de los capítulos anteriores. Esto incluye principalmente los datos brutos que utilizaste como entrada, el código fuente que implementa tu propuesta de filtrado (el producto de tu investigación), y todos los documentos de respaldo visual y técnico que permiten a un tercero replicar o verificar tus resultados y comprender el contexto físico de SYGNUS.
+
+
+\end{document}
