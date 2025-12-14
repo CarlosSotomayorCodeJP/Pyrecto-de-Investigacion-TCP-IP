@@ -506,8 +506,36 @@ Con el \textbf{encaminamiento multidifusión}, cada paquete se transmite una sol
 \begin{flushleft}
         \vspace{1ex}
         \textit{Nota.} La figura muestra un ejemplo de la estructura de un árbol de multidifusión con raiz en la fuente. Tomado de \textit{Redes de Comunicación}, por \cite{leongarcia2002}, McGrawHillEducation
-
 \end{flushleft}
+
+\subsection{Difusión por Camino Inverso (RPB)}
+Un método simple para multidifusión es la \textbf{Difusión por Camino Inverso} (RPB). Funciona de la siguiente manera:
+\begin{itemize}
+    \item Cuando un router recibe un paquete multidifusión, verifica si llegó por el \textbf{puerto padre}, que es el puerto por el que llegaría el camino más corto hacia la fuente.
+    \item Si es así, reenvía el paquete por todos los puertos excepto el de entrada; de lo contrario, lo descarta.
+\end{itemize}
+RPB evita bucles y asegura que cada paquete se reenvíe una sola vez, pero supone enlaces simétricos. Una mejora es la \textbf{Difusión por Camino Inverso Truncada} (TRPB), donde los routers hoja no reenvían paquetes a redes locales sin miembros del grupo.
+
+\subsection{Protocolo de Gestión de Grupos de Internet (IGMP)}
+El protocolo IGMP permite a los hosts notificar a su router local su pertenencia a un grupo multidifusión. Los mensajes IGMP tienen campos para versión, tipo (solicitud o informe), suma de comprobación y dirección de grupo (Clase D).
+
+Un host envía un informe IGMP para unirse a un grupo; para salir, no envía nada. Los routers envían periódicamente solicitudes IGMP a la dirección 224.0.0.1, y los hosts responden con informes. Esto permite a los routers saber qué puertos tienen al menos un miembro de cada grupo, optimizando el reenvío.
+
+Para evitar colisiones, las transmisiones de informes se programan aleatoriamente, y los hosts pueden cancelar su informe si otro ya ha respondido por el mismo grupo.
+
+\subsection{Multidifusión por Camino Inverso (RPM)}
+RPM es una mejora de TRPB que construye árboles de multidifusión de forma dinámica:
+\begin{itemize}
+    \item Inicialmente, el primer paquete se difunde como en TRPB.
+    \item Los routers hoja sin miembros envían mensajes de \textbf{poda} río arriba para detener el flujo de paquetes.
+    \item Si un router recibe podas de todos sus vecinos río abajo, reenvía la poda río arriba.
+\end{itemize}
+Las podas tienen un tiempo de vida. Si luego un host quiere unirse, el router hoja envía un mensaje de \textbf{injerto} río arriba para reactivar el flujo.
+
+\subsection{Protocolo de Encaminamiento Multidifusión Vector-Distancia (DVMRP)}
+DVMRP es un protocolo usado en MBONE que combina RIP con RPM. A diferencia de RIP (que calcula rutas hacia destinos), DVMRP calcula rutas hacia la fuente. Usa túneles entre routers multidifusión (mrouters) para atravesar redes que no soportan multidifusión.
+
+DVMRP tiene limitaciones: está restringido a 15 saltos y la inundación inicial de paquetes, junto con la reinundación periódica por expiración de podas, no es escalable para redes grandes.
 
 
 
